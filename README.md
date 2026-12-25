@@ -52,7 +52,31 @@ A basic database check is available: `php tests/smoke_test.php`.
 - Next steps: broader automated tests, image re-encoding on upload, environment-based configuration.
 
 # screenshots
-check screenshots folder.
+Homepage:
+<img width="2520" height="1334" alt="Homepage" src="https://github.com/user-attachments/assets/a3872ab7-ef94-4858-bd02-799bfdeae92f" />
+
+Admin dashboard (contact messages):
+<img width="2560" height="1339" alt="Admin_dashboard_Contact_messages" src="https://github.com/user-attachments/assets/9b5b1017-fe9c-4924-8117-f14460fd4587" />
+
+Admin dashboard (Manage artworks)
+<img width="2530" height="1342" alt="Admin_dashboard_Manage_artworks" src="https://github.com/user-attachments/assets/3bad5a6c-5508-42e3-a89b-26c733b35728" />
+
+Admin dashboard (analysis)
+<img width="2530" height="1345" alt="Admin_dashboard_Analysis" src="https://github.com/user-attachments/assets/c149dd9b-53a7-46bd-a14c-3b62bb6d2fa1" />
+
+Gallery page:
+<img width="2534" height="1340" alt="Gallery page" src="https://github.com/user-attachments/assets/c094c4a1-72f8-41bc-a318-6c632be9297e" />
+
+Messages (German language)
+<img width="2531" height="1343" alt="Message (German la)" src="https://github.com/user-attachments/assets/417556f7-3a88-44e9-be3c-24b245396fac" />
+
+creating an account:
+<img width="2541" height="1345" alt="Account (Persian la)" src="https://github.com/user-attachments/assets/46d42891-89a8-48f6-84d7-39cba7620e9f" />
+
+
+
+
+Admin 
 
 ## Author
 Marzieh Fayazi
