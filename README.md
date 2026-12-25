@@ -51,5 +51,8 @@ A basic database check is available: `php tests/smoke_test.php`.
 - Gallery images from Wikimedia Commons and The Met need an internet connection; check each licence before reuse.
 - Next steps: broader automated tests, image re-encoding on upload, environment-based configuration.
 
+# screenshots
+check screenshots folder.
+
 ## Author
 Marzieh Fayazi
