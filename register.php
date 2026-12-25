@@ -1,0 +1,10 @@
+<?php
+require __DIR__.'/functions.php'; require __DIR__.'/config.php';
+if(current_user()){header('Location: favorites.php');exit;}
+$error='';
+if($_SERVER['REQUEST_METHOD']==='POST'){
+ verify_public_csrf();$name=trim((string)($_POST['display_name']??''));$email=strtolower(trim((string)($_POST['email']??'')));$pw=(string)($_POST['password']??'');$confirm=(string)($_POST['password_confirm']??'');
+ if(mb_strlen($name)<2||mb_strlen($name)>100||!filter_var($email,FILTER_VALIDATE_EMAIL)||strlen($pw)<10||$pw!==$confirm){$error=t('auth_error').' '.t('password_rule');}
+ else {try{$q=$pdo->prepare('INSERT INTO users(display_name,email,password_hash) VALUES(?,?,?)');$q->execute([$name,$email,password_hash($pw,PASSWORD_DEFAULT)]);$success=true;}catch(PDOException $e){$error=$e->getCode()==='23000'?t('email_taken'):t('auth_error');}}
+}
+site_header('');?><main class="container page-wrap"><div class="auth-card card p-4 mx-auto"><h1><?=e(t('register'))?></h1><?php if(!empty($success)):?><div class="alert alert-success"><?=e(t('account_created'))?></div><a class="btn btn-dark" href="login.php"><?=e(t('login'))?></a><?php else:?><?php if($error):?><div class="alert alert-danger"><?=e($error)?></div><?php endif;?><form method="post"><?=public_csrf_field()?><label class="form-label"><?=e(t('display_name'))?></label><input class="form-control mb-3" name="display_name" maxlength="100" required><label class="form-label"><?=e(t('email'))?></label><input class="form-control mb-3" type="email" name="email" maxlength="190" required><label class="form-label"><?=e(t('password'))?></label><input class="form-control mb-2" type="password" name="password" minlength="10" required><small class="text-muted d-block mb-3"><?=e(t('password_rule'))?></small><label class="form-label"><?=e(t('password_confirm'))?></label><input class="form-control mb-3" type="password" name="password_confirm" minlength="10" required><button class="btn btn-dark w-100"><?=e(t('register'))?></button></form><?php endif;?></div></main><?php site_footer();?>

@@ -1,0 +1,17 @@
+# Local settings and secrets
+config.php
+.env
+
+# User uploads
+uploads/*
+!uploads/.htaccess
+
+# Backups, archives, logs, OS files
+*.zip
+*.bak
+*.log
+backup*.sql
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

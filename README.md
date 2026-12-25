@@ -1,129 +1,55 @@
-# Tazhib-art-gallery
-A multilingual Persian illumination art gallery built with PHP and MySQL
+# Tazhib — A Trilingual Gallery of Persian Illumination
 
-# About the Project
-TAZHIB is a dynamic web application designed to present Persian illumination artworks across different historical periods.
-The project provides a multilingual experience in Persian, English, and German. It includes a public art gallery, user authentication, a favorites system, and an administrative dashboard for managing artworks and historical periods.
-The application is developed using PHP and MySQL, with a focus on database-driven content management, security practices, and responsive user interfaces.
+[نسخه فارسی](README_FA.md)
+
+A database-driven web application presenting *tazhib*, the Persian art of manuscript illumination, through a public gallery in Persian, English and German, with an administration panel for managing its content. Built with PHP and MySQL as an educational portfolio project.
 
 ## Features
 
-### Public Website
-- Multilingual interface (Persian, English, and German).
-- Dynamic artwork gallery with 20 sample artworks.
-- Historical periods, including Seljuk, Timurid, Safavid, Qajar, and Contemporary.
-- Artwork detail pages with multiple images.
-- Search, filtering, and pagination.
-- Artwork descriptions and historical information.
-- Image source and licensing information.
+**Public site**
+- Trilingual interface with right-to-left support for Persian
+- Gallery with search, period filtering, pagination and artwork detail pages
+- Source and licence information for artworks
+- User registration, login and personal favourites
+- Contact form
 
-### User Management
-- User registration and login.
-- Secure password hashing.
-- User logout and session management.
-- Personal favorites list.
-- Add and remove artworks from favorites.
+**Administration panel**
+- Create, edit and delete artworks, with multiple images and translations
+- Manage historical periods
+- Read contact messages and view visit statistics (no IP addresses stored with page views)
 
-### Admin Dashboard
-- Secure administrator authentication.
-- Artwork management (Create, Read, Update, Delete).
-- Historical period management.
-- Multilingual artwork descriptions.
-- Rich-text description editor with:
-  - Bold and italic formatting.
-  - Underlined text.
-  - Font selection.
-  - Font size adjustment.
-  - Text color selection.
-- Password visibility controls.
-- Administrator password management.
-- Image upload and management.
-- Visitor statistics and analytics.
-- Contact message management.
+**Security measures**
+- Passwords stored as hashes (`password_hash` / `password_verify`)
+- PDO prepared statements for user input
+- CSRF tokens on forms, session ID regeneration and login throttling
+- Upload checks (type, size, dimensions), random filenames, script execution blocked in `uploads/`
+- Allow-list sanitisation of rich-text descriptions
 
-### Security
-- PDO prepared statements.
-- CSRF protection for administrative actions.
-- Password hashing and verification.
-- Session security improvements.
-- Basic login attempt throttling.
-- Input validation and output escaping.
-- Basic image upload validation.
-- Protection against script execution in the uploads directory.
+## Technology
+PHP 8+, MySQL / MariaDB, PDO, HTML, CSS, JavaScript, Bootstrap 5, Apache.
 
-## Technologies Used
-- PHP 8+
-- MySQL
-- HTML5
-- CSS3
-- JavaScript
-- Bootstrap 5
-- PDO
-- Apache / XAMPP
+## Installation (XAMPP)
+1. Copy the project into `htdocs/tazhib_dynamic` and start Apache and MySQL.
+2. Create your local configuration and adjust it if needed:
 
-## Database
-The application uses MySQL for storing:
-- Artwork information and translations.
-- Historical periods and translations.
-- User accounts.
-- Administrator accounts.
-- User favorites.
-- Contact messages.
-- Visitor analytics.
-
-Database documentation and entity relationships are available in `ERD.md`.
-
-## Installation
-
-### Requirements
-- PHP 8.0 or higher.
-- MySQL 8 or compatible MariaDB.
-- Apache web server.
-- XAMPP (recommended for local development).
-
-### Setup
-1. Clone or download this repository.
-2. Move the project folder into the XAMPP `htdocs` directory.
-3. Start Apache and MySQL.
-4. Create a database named `tazhib_db` using phpMyAdmin.
-5. Import `database.sql`.
-6. Configure the database connection in `config.php`.
-7. Apply the required database migrations in the documented order. Do not execute migrations that have already been applied.
-8. Open the application in your browser:
-
-   `http://localhost/tazhib_dynamic/`
-
-### Admin Dashboard
-Access the administrator panel at:
-`http://localhost/tazhib_dynamic/admin/login.php`
-
-## Project Structure
-- `admin/` – Administrative dashboard and management pages.
-- `assets/` – JavaScript enhancements and frontend assets.
-- `image/` – Website images and visual assets.
-- `uploads/` – Uploaded artwork images.
-- `tests/` – Basic database smoke tests.
-- `database.sql` – Initial database schema and seed data.
-- `database_migration_*.sql` – Database migrations.
-- `functions.php` – Shared application functions.
-- `lang.php` – Multilingual content and language handling.
-- `config.php` – Database connection configuration.
-- `ARCHITECTURE.md` – Architecture and security documentation.
-- `ERD.md` – Entity Relationship Diagram documentation.
-- `IMAGE_SOURCES.md` – Image sources and licensing notes.
-- `TEST_PLAN_FA.md` – Testing documentation.
-
-## Testing
-A basic database smoke test is included.
-Run it from the project root:
 ```bash
-php tests/smoke_test.php
+cp config.example.php config.php
 ```
 
-This test checks database connectivity and the existence of required tables. Full browser-based functional testing is still required.
+3. In phpMyAdmin, import in this order: `database.sql`, then `database_migration_v2.sql`, `v3`, `v4` and `v5`.
+4. From the project folder, create an administrator: `php scripts/create_admin.php`
+5. Open `http://localhost/tazhib_dynamic/` (admin panel: `/admin/login.php`).
+
+A basic database check is available: `php tests/smoke_test.php`.
 
 ## Documentation
-- `ARCHITECTURE.md` – Application architecture and security.
-- `ERD.md` – Database relationships.
-- `IMAGE_SOURCES.md` – Artwork sources and licensing.
-- `TEST_PLAN_FA.md` – Testing plan.
+[Architecture](ARCHITECTURE.md) · [Database ERD](ERD.md) · [Image sources](IMAGE_SOURCES.md) · [Test plan (Persian)](TEST_PLAN_FA.md)
+
+## Limitations and possible improvements
+- Not security-audited; not ready for production deployment as it stands.
+- Automated testing is limited to a database smoke test.
+- Gallery images from Wikimedia Commons and The Met need an internet connection; check each licence before reuse.
+- Next steps: broader automated tests, image re-encoding on upload, environment-based configuration.
+
+## Author
+Marzieh Fayazi

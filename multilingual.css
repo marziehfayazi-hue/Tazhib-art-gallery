@@ -1,0 +1,19 @@
+@import url('https://fonts.googleapis.com/css2?family=Estedad:wght@300;400;500;600;700;800&display=swap');
+.language-switch{display:flex;gap:.35rem;align-items:center}.language-switch a{color:#f4dfaa;border:1px solid rgba(244,223,170,.45);padding:.3rem .55rem;border-radius:4px;text-decoration:none;font-size:.78rem}.language-switch a.selected,.language-switch a:hover{background:#d4ad62;color:#241b13}.form-control{border-radius:3px;padding:.75rem}.gallery-card img{width:100%;height:330px;object-fit:cover}.feature-card p,.paper-panel p{line-height:1.9}
+html[dir="rtl"] body{direction:rtl;text-align:right;font-family:Tahoma,"Segoe UI",sans-serif}html[dir="rtl"] .navbar-nav{padding-right:0}html[dir="rtl"] .text-lg-start{text-align:right!important}html[dir="rtl"] .ms-lg-3{margin-left:0!important;margin-right:1rem!important}html[dir="rtl"] .hero-lead{margin-right:0!important;margin-left:auto!important}html[dir="rtl"] .form-label{display:block}html[dir="rtl"] .feature-no{display:inline-block}html[dir="rtl"] .footer-links{direction:rtl}
+
+html[lang="fa"] body,html[lang="fa"] button,html[lang="fa"] input,html[lang="fa"] select,html[lang="fa"] textarea{font-family:'Estedad',Tahoma,sans-serif}
+html[lang="fa"] body{font-weight:400;line-height:2}
+html[lang="fa"] h1,html[lang="fa"] h2,html[lang="fa"] h3,html[lang="fa"] .section-title{font-family:'Estedad',Tahoma,sans-serif;font-weight:600;line-height:1.65}
+html[lang="fa"] .eyebrow,html[lang="fa"] .navbar .nav-link,html[lang="fa"] .btn,html[lang="fa"] .form-label{font-family:'Estedad',Tahoma,sans-serif;letter-spacing:0}
+html[dir="rtl"] .gallery-filter .form-control{text-align:right}
+html[dir="rtl"] .gallery-filter .form-select{text-align:right;background-position:left .75rem center;padding-right:.85rem;padding-left:2.25rem}
+.search-field-wrap{position:relative}
+.search-field-wrap .search-icon{position:absolute;top:50%;transform:translateY(-50%);inset-inline-end:14px;pointer-events:none;color:#7a817b}
+.search-field-wrap input{padding-inline-end:2.6rem}
+.artwork-thumbnails{display:flex;gap:.8rem;overflow-x:auto;scroll-snap-type:x mandatory;padding:.25rem .1rem 1rem}
+.artwork-thumbnails a{flex:0 0 min(78%,420px);scroll-snap-align:start;display:block}
+.artwork-thumbnails img{width:100%;height:clamp(240px,45vw,520px);object-fit:contain;background:#f4efe4;border:1px solid #e7dcc6}
+
+.auth-card{max-width:540px;border:1px solid rgba(160,130,80,.22);box-shadow:0 12px 40px rgba(35,25,15,.07);border-radius:18px}
+.auth-card h1{font-family:"Estedad",sans-serif;margin-bottom:1.25rem}
